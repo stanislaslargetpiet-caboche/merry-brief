@@ -7,6 +7,7 @@ import "./vitrine.css";
 import "./blocks.css";
 import "./carrousel.css";
 import "./pro-scenes.css";
+import "./accueil-v4.css";
 
 const SITE = "https://www.withmerry.com";
 

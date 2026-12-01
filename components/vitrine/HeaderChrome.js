@@ -31,7 +31,7 @@ function LoginMenu({ t }) {
   );
 }
 
-export default function HeaderChrome({ current }) {
+export default function HeaderChrome({ current, v4 = false }) {
   const { lang } = useLang();
   const t = FRAME_TEXT[lang];
   const links = LINKS;
@@ -69,7 +69,8 @@ export default function HeaderChrome({ current }) {
       </a>
       <header className="wv-head">
       <a href={links.home} className="wv-logo" aria-label={t.logoAria}>
-        Merry
+        {/* v4 : le logotype d'Eugénie Berthon (option A, Bodoni MT Black), fichier PNG en attendant le SVG */}
+        {v4 ? <img src="/vitrine/logo-merry.png" alt="" width={1686} height={587} className="wv4-logo" /> : "Merry"}
       </a>
       <nav className="wv-nav" aria-label={t.navAria}>
         {item("home", links.home, t.navHome)}
@@ -80,6 +81,7 @@ export default function HeaderChrome({ current }) {
         <LangSwitch />
         <a href={SIGNUP} className="wv-btn wv-btn-dark wv-btn-small" data-track="header_organise">
           {t.organise}
+          {v4 && " →"}
         </a>
         <Dropdown
           className="wv-menu"

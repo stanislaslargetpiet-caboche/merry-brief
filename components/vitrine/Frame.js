@@ -6,6 +6,7 @@ import { tradeOf } from "@/lib/seo/trades";
 import HeaderChrome from "./HeaderChrome";
 import FooterChrome from "./FooterChrome";
 import SeoLinksView from "./SeoLinksView";
+import { inter, plexMono } from "@/lib/vitrine/fontsV4";
 
 export { default as Block } from "./Block";
 
@@ -52,15 +53,17 @@ async function SeoLinks() {
   return <SeoLinksView columns={columns} />;
 }
 
-export default function Frame({ current, children }) {
+// v4 : design system de la charte d'Eugénie Berthon (D-400/D-401), pour l'instant sur l'accueil seulement ; les autres
+// pages gardent leur habillage jusqu'à leur propre passage en v4.
+export default function Frame({ current, children, v4 = false }) {
   return (
-    <div className="wv">
-      <HeaderChrome current={current} />
+    <div className={v4 ? `wv wv4 ${inter.variable} ${plexMono.variable}` : "wv"}>
+      <HeaderChrome current={current} v4={v4} />
       <main id="contenu" tabIndex={-1}>
         {children}
       </main>
       <SeoLinks />
-      <FooterChrome current={current} />
+      <FooterChrome current={current} v4={v4} />
     </div>
   );
 }

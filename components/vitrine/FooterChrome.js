@@ -5,10 +5,11 @@
 
 import AppStoreBadge from "./AppStoreBadge";
 import { useLang } from "@/lib/lang";
-import { LINKS, SIGNUP } from "@/lib/vitrine/routes";
+import { LINKS, LOGIN, PRO, SIGNUP } from "@/lib/vitrine/routes";
 import { FRAME_TEXT, FOOTER_LINKS_TEXT } from "@/lib/i18n/vitrine-frame";
+import { ACCUEIL_V4 } from "@/lib/i18n/vitrine-accueil-v4";
 
-export default function FooterChrome({ current }) {
+export default function FooterChrome({ current, v4 = false }) {
   const { lang } = useLang();
   const t = FRAME_TEXT[lang];
   const ft = FOOTER_LINKS_TEXT[lang];
@@ -27,6 +28,9 @@ export default function FooterChrome({ current }) {
           </a>
         </aside>
       )}
+      {v4 ? (
+        <V4Footer t={t} ft={ft} v={ACCUEIL_V4[lang]} lang={lang} links={links} />
+      ) : (
       <footer className="wv-foot">
         <div className="wv-stack" style={{ gap: 12 }}>
           <span className="wv-h2">Merry</span>
@@ -42,6 +46,39 @@ export default function FooterChrome({ current }) {
           </p>
         </div>
       </footer>
+      )}
     </>
+  );
+}
+
+// Pied de page v4 (planche Site-V4-Accueil) : logo, phrase, colonnes de liens, mentions en Plex Mono
+function V4Footer({ t, ft, v, lang, links }) {
+  return (
+    <footer className="wv4-foot">
+      <div className="wv4-foot-g">
+        <div>
+          <img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="wv4-foot-logo" />
+          <p>{t.footerTag}</p>
+          <AppStoreBadge lang={lang} track="footer_app_store" />
+        </div>
+        <div>
+          <p className="wv4-foot-k">{v.footSite}</p>
+          <a href={links.about}>{ft.about}</a>
+          <a href={links.pro}>{ft.pro}</a>
+          <a href={links.guests}>{v.footGuests}</a>
+        </div>
+        <div>
+          <p className="wv4-foot-k">{v.footSpace}</p>
+          <a href={LOGIN}>{v.footCouple}</a>
+          <a href={PRO}>{v.footPro}</a>
+        </div>
+      </div>
+      <div className="wv4-legal">
+        <span>© 2026 withmerry.com</span>
+        <span>
+          <a href={links.terms}>{ft.terms}</a> · <a href={links.privacy}>{ft.privacy}</a>
+        </span>
+      </div>
+    </footer>
   );
 }
