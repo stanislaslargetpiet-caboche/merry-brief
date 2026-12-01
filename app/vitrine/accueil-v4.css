@@ -280,3 +280,16 @@
   .wv4 .wv-about { padding: 48px 16px; }
   .wv4 .wv-invites, .wv4 .wv-flow { padding: 48px 16px; }
 }
+
+/* CGU et confidentialité en v4 (1er déc. 2026) : mêmes textes, habillage de la charte ; date en repère Plex Mono */
+.wv4 .wv-legal { max-width: 820px; padding: 96px 48px; }
+.wv4 .wv-legal .wv-h1 { font-size: clamp(36px, 4vw, 56px); }
+.wv4 .wv-legal-date { opacity: 1; margin-top: 16px; font-family: var(--v4-mono), monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; color: var(--v4-muted); }
+.wv4 .wv-legal .wv-lead { margin-top: 24px; }
+.wv4 .wv-legal .wv-block { margin-top: 48px; gap: 16px; }
+.wv4 .wv-legal .wv-h4 { font-size: 22px; line-height: 1.25; }
+.wv4 .wv-legal li::marker { color: var(--v4-sapin); }
+@media (max-width: 760px) {
+  .wv4 .wv-legal { padding: 48px 16px; }
+  .wv4 .wv-legal .wv-block { margin-top: 32px; }
+}

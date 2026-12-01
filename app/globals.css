@@ -41,6 +41,8 @@ textarea {
 }
 
 /* ---------- Bandeau cookies (components/CookieBanner.js) ---------- */
+/* v4 (charte d'Eugénie Berthon, D-400/D-401) : Inter, noir #201A1A, carte blanche à contour fin et rayon 16,
+   ombre légère, boutons en pilule, lien en vert sapin. Polices chargées sur <html> (app/layout.js). */
 
 .cookie {
   position: fixed;
@@ -50,48 +52,59 @@ textarea {
   width: 420px;
   max-width: calc(100% - 32px);
   box-sizing: border-box;
-  padding: 18px 20px;
-  border-radius: 18px;
+  padding: 24px;
+  border-radius: 16px;
   background: #ffffff;
-  border: 1.5px solid var(--line);
-  box-shadow: 0 16px 40px rgba(28, 28, 26, 0.16);
+  border: 1px solid #ecebe6;
+  box-shadow: 0 8px 24px rgba(32, 26, 26, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-family: var(--font-body);
-  color: var(--ink);
+  gap: 16px;
+  font-family: var(--v4-inter), Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  color: #201a1a;
 }
 
 .cookie-text {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .cookie-text a {
-  color: var(--muted);
+  color: #2c6b2f;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid #2c6b2f;
 }
 
 .cookie-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cookie-btn {
   min-height: 44px;
   border-radius: 999px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid #201a1a;
   background: #ffffff;
-  color: var(--ink);
+  color: #201a1a;
+  font-family: inherit;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .cookie-btn.dark {
-  background: var(--ink);
+  background: #201a1a;
   color: #ffffff;
+}
+
+.cookie-btn:focus-visible,
+.cookie-text a:focus-visible {
+  outline: 2px solid #2c6b2f;
+  outline-offset: 2px;
 }
 
 @media (max-width: 700px) {

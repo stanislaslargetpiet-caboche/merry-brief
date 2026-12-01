@@ -5,7 +5,7 @@ import LegalBody from "@/components/vitrine/LegalBody";
 
 export default function Legal({ text, sections }) {
   return (
-    <Frame current="legal">
+    <Frame current="legal" v4>
       <LegalBody text={text} sections={sections} />
     </Frame>
   );
