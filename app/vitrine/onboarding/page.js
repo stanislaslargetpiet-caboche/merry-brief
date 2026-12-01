@@ -9,7 +9,7 @@ export const metadata = {
 
 export default async function VitrineInvites() {
   return (
-    <Frame current="guests">
+    <Frame current="guests" v4>
       <InvitesFinder />
     </Frame>
   );

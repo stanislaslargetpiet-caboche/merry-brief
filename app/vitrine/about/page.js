@@ -9,7 +9,7 @@ export const metadata = {
 
 export default async function VitrineAPropos() {
   return (
-    <Frame current="about">
+    <Frame current="about" v4>
       <AboutBody />
     </Frame>
   );

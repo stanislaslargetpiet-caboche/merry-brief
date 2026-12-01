@@ -268,3 +268,30 @@
   .wv4 .wv-sec { padding: 48px 16px; }
   .wv4 .wv-acc summary { font-size: 16px; }
 }
+
+/* À propos et Invités en v4 (1er déc. 2026, demande de Stan) : mêmes textes et mêmes photos, habillage de la charte */
+.wv4 .wv-about { background: var(--v4-vert); padding: 96px max(48px, calc((100vw - 1248px) / 2 + 48px)); gap: 48px; }
+.wv4 .wv-about .wv-photo { border-radius: 16px; }
+.wv4 .wv-text { gap: 24px; }
+.wv4 .wv-block { gap: 16px; margin-top: 24px; }
+.wv4 .wv-h4 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
+.wv4 .wv-p { font-size: 16px; line-height: 1.6; }
+.wv4 .wv-invites { padding: 96px 48px; }
+.wv4 .wv-ph { border-radius: 16px; }
+.wv4 .wv-flow { padding: 72px max(48px, calc((100vw - 1248px) / 2 + 48px)) 96px; gap: 24px; }
+.wv4 .wv-flow-back { color: var(--v4-sapin); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid var(--v4-sapin); }
+.wv4 .wv-flow-label { font-family: var(--v4-mono), monospace; font-weight: 500; letter-spacing: 0.08em; font-size: 12px; color: var(--v4-muted); }
+.wv4 .wv-flow-field { border: 1.5px solid var(--v4-ink); border-radius: 16px; font-size: 17px; }
+.wv4 .wv-flow-field:focus { outline: 2px solid var(--v4-sapin); outline-offset: 2px; }
+.wv4 .wv-flow-or button { color: var(--v4-sapin); font-weight: 600; }
+.wv4 .wv-flow-match { border: 1px solid var(--v4-border); border-radius: 16px; }
+.wv4 .wv-flow-match img, .wv4 .wv-flow-match-ph { border-radius: 8px; }
+.wv4 .wv-flow-match-ph { background: var(--v4-vert); font-family: var(--v4-display); }
+.wv4 .wv-flow-match b { font-family: var(--v4-display); font-weight: 700; }
+.wv4 .wv-flow-steps li { border-radius: 16px; background: var(--v4-sunken); }
+.wv4 .wv-flow-steps b { font-family: var(--v4-mono), monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+.wv4 .wv-help { color: var(--v4-muted); }
+@media (max-width: 760px) {
+  .wv4 .wv-about { padding: 48px 16px; }
+  .wv4 .wv-invites, .wv4 .wv-flow { padding: 48px 16px; }
+}
