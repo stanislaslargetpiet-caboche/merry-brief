@@ -167,9 +167,15 @@
 .wv4 .wv-sticky { border-top-color: var(--v4-border); }
 
 /* Téléphone */
-@media (max-width: 1100px) {
-  .v4-float-a { left: 16px; }
-  .v4-float-b { right: 16px; }
+/* Tablette et petit portable (761 à 1100 px) : le hero passe sur une colonne, la photo en paysage sous le texte,
+   les deux cartes posées dans ses coins pour laisser le couple visible */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .v4-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 56px; }
+  .v4-hero > div:first-child { max-width: 680px; }
+  .v4-media { max-width: 760px; }
+  .v4-hero-ph { aspect-ratio: 16 / 11; }
+  .v4-float-a { left: 24px; bottom: 24px; }
+  .v4-float-b { right: 24px; top: 24px; }
 }
 @media (max-width: 760px) {
   .wv4 .wv-head { height: 64px; padding: 0 16px; }

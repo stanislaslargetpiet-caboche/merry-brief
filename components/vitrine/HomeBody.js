@@ -40,7 +40,8 @@ const Ok = ({ children }) => (
   </span>
 );
 
-const Face = ({ src, size = 32 }) => <Image src={src} alt="" width={size} height={size} className="v4-face" />;
+// priority : les visages de la carte du haut sont visibles au premier écran (next/image les précharge lui-même)
+const Face = ({ src, size = 32, priority = false }) => <Image src={src} alt="" width={size} height={size} className="v4-face" priority={priority} />;
 
 function Kicker({ n, children }) {
   return (
@@ -89,7 +90,7 @@ export default function HomeBody({ links, proof: rawProof }) {
           </p>
         </div>
         <div className="v4-media">
-          <Image src={IMG.couple} alt="" width={900} height={1032} className="v4-hero-ph" priority sizes="(max-width: 760px) 100vw, 42vw" />
+          <Image src={IMG.couple} alt="" width={900} height={1032} className="v4-hero-ph" priority sizes="(max-width: 760px) 100vw, (max-width: 1100px) 760px, 42vw" />
           <div className="v4-card v4-float-b" aria-hidden="true">
             <p className="v4-mono v4-card-k">{v.brief}</p>
             {v.briefRows.map(([k, val]) => (
@@ -102,12 +103,12 @@ export default function HomeBody({ links, proof: rawProof }) {
             <div className="v4-card-top">
               <span className="v4-pill v4-pill-vert v4-mono">{v.match}</span>
               <span className="v4-faces">
-                <Face src={IMG.alice} />
-                <Face src={IMG.ben} />
+                <Face src={IMG.alice} priority />
+                <Face src={IMG.ben} priority />
               </span>
             </div>
             <div className="v4-venue">
-              <Image src={IMG.mas} alt="" width={64} height={64} className="v4-venue-ph" />
+              <Image src={IMG.mas} alt="" width={64} height={64} className="v4-venue-ph" priority />
               <div>
                 <b>{v.venue}</b>
                 <span>{v.venueSub}</span>
