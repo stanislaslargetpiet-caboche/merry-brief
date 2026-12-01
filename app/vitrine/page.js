@@ -18,8 +18,8 @@ export default async function VitrineAccueil() {
   const { count, at } = await getProof();
   const proof = { count, at: at.toISOString() };
   return (
-    <Frame current="home">
-      {/* Première image de la carte animée du haut et portraits du carrousel : chargés dès l'entête (lib/vitrine/preload.js) */}
+    <Frame current="home" v4>
+      {/* Photo du haut et visages des cartes : chargés dès l'entête (lib/vitrine/preload.js) */}
       {ACCUEIL_PRELOAD.map((src) => (
         <link key={src} rel="preload" as="image" href={src} />
       ))}
