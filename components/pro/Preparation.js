@@ -39,7 +39,9 @@ export default function Preparation({ steps, lines, onDone }) {
   return (
     <div className="ob ob-pro">
       <header className="ob-header">
-        <span className="ob-logo">Merry</span>
+        <span className="ob-logo">
+          <img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="ob-logo-img" />
+        </span>
       </header>
       <main className="ob-main ob-prep" aria-live="polite">
         <div className="ob-prep-stage" aria-hidden="true">

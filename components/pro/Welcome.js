@@ -12,7 +12,9 @@ export default function Welcome({ name, fill, primary, secondary }) {
   return (
     <div className="p-welcome">
       <div className="p-welcome-blob" aria-hidden="true" />
-      <span className="p-brand-logo p-welcome-logo">Merry</span>
+      <span className="p-brand-logo p-welcome-logo">
+        <img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="p-logo-img" />
+      </span>
       <div className="p-welcome-body">
         <span className="p-welcome-check p-welcome-in" aria-hidden="true">
           <ProIcon name="check" size={28} sw={2.6} stroke="#ffffff" />

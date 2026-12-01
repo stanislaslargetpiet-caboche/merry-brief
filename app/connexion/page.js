@@ -264,7 +264,7 @@ export default function Connexion() {
       <div className="cx-glow" aria-hidden="true" />
       <header className="ob-header">
         <a className="ob-logo" href={SITE_URL} aria-label={s.logoAria}>
-          Merry
+          <img src="/vitrine/logo-merry.png" alt="" width={1686} height={587} className="ob-logo-img" />
         </a>
         <div className="ob-header-right">
           <LangSwitch />
