@@ -87,6 +87,9 @@
 .v4-scene { width: 100%; }
 .v4-scene .mrb0-wrap { border-radius: 16px; border: 1px solid var(--v4-border); }
 .v4-scene .mrb0-card { width: 100% !important; }
+/* La boucle de 18 s démarre à 2,2 s, sur le moodboard déjà en place (lieu, date, invités, budget, photos), pour ne
+   pas ouvrir sur un cadre vide ; toutes ses animations partagent la même horloge, sans délai propre (demande de Stan, 1er déc.) */
+.v4-scene .mrb0-wrap, .v4-scene .mrb0-wrap * { animation-delay: -2.2s; }
 
 
 /* Comment ça marche : le carrousel animé (components/vitrine/Carrousel.js), centré sous le titre */
