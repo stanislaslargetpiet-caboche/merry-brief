@@ -6,12 +6,14 @@
 
 import Image from "next/image";
 import AppStoreBadge from "./AppStoreBadge";
+import Block from "./Block";
 import Carrousel from "./Carrousel";
 import { SIGNUP } from "@/lib/vitrine/routes";
 import { useLang } from "@/lib/lang";
 import { formatProof } from "@/lib/vitrine/proofFormat";
 import { ACCUEIL_TEXT, ACCUEIL_FAQ } from "@/lib/i18n/vitrine-accueil";
 import { ACCUEIL_V4, PHONE_GUESTS } from "@/lib/i18n/vitrine-accueil-v4";
+import proposition, { en as propositionEn } from "@/lib/vitrine/blocks/proposition";
 
 const B = "/vitrine/blocks";
 const IMG = {
@@ -49,13 +51,6 @@ function Kicker({ n, children }) {
   );
 }
 
-const Row = ({ k, children }) => (
-  <div className="v4-row">
-    <span className="v4-mono v4-row-k">{k}</span>
-    <b>{children}</b>
-  </div>
-);
-
 export default function HomeBody({ links, proof: rawProof }) {
   const { lang } = useLang();
   const t = ACCUEIL_TEXT[lang];
@@ -86,37 +81,9 @@ export default function HomeBody({ links, proof: rawProof }) {
             <span className="v4-pill v4-pill-ligne v4-mono">{proof.month}</span>
           </p>
         </div>
-        <div className="v4-media">
-          <Image src={IMG.couple} alt="" width={900} height={1032} className="v4-hero-ph" priority sizes="(max-width: 760px) 100vw, (max-width: 1100px) 760px, 42vw" />
-          <div className="v4-card v4-float-b" aria-hidden="true">
-            <p className="v4-mono v4-card-k">{v.brief}</p>
-            {v.briefRows.map(([k, val]) => (
-              <Row key={k} k={k}>
-                {val}
-              </Row>
-            ))}
-          </div>
-          <div className="v4-card v4-float-a" aria-hidden="true">
-            <div className="v4-card-top">
-              <span className="v4-pill v4-pill-vert v4-mono">{v.match}</span>
-              <span className="v4-faces">
-                <Face src={IMG.alice} priority />
-                <Face src={IMG.ben} priority />
-              </span>
-            </div>
-            <div className="v4-venue">
-              <Image src={IMG.mas} alt="" width={64} height={64} className="v4-venue-ph" priority />
-              <div>
-                <b>{v.venue}</b>
-                <span>{v.venueSub}</span>
-              </div>
-            </div>
-            <div className="v4-tags">
-              <Ok>{v.free}</Ok>
-              <span className="v4-pill v4-pill-ligne v4-mono">{v.price}</span>
-            </div>
-          </div>
-        </div>
+        {/* La scène animée d'origine (D-219/D-225, photos D-234/D-236/D-248) : brief, moodboard, matchs, budget, invités en
+            boucle de 18 s, repassée aux couleurs et polices v4 dans app/vitrine/blocks.css */}
+        <Block fr={proposition} en={propositionEn} className="v4-media v4-scene" />
       </section>
 
       <section className="v4-sec v4-sec-vert" aria-labelledby="v4-how-t">

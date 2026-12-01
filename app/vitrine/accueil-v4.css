@@ -47,7 +47,9 @@
 .v4-pill-ligne { border: 1.2px solid var(--v4-ink); }
 .v4-ok { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--v4-tint); color: var(--v4-sapin); white-space: nowrap; }
 .wv4 .v4-lien { font-weight: 600; color: var(--v4-sapin); text-decoration: none; border-bottom: 1.5px solid var(--v4-sapin); padding-bottom: 1px; }
-.v4-hl { background: var(--v4-vert); border-radius: 12px; padding: 0 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Surligné du titre : en bloc en ligne à interligne 1 pour que le vert épouse le mot (jambage du « p » compris) sans
+   déborder sur la ligne du dessus, ce que faisait le fond de la boîte de police, plus haute que l'interligne de 1,04 */
+.v4-hl { display: inline-block; line-height: 1; padding: 0.02em 0.12em 0.1em; margin: 0 -0.02em 0 0.02em; border-radius: 0.18em; background: var(--v4-vert); }
 .v4-face { width: 32px; height: 32px; border-radius: 999px; object-fit: cover; border: 2px solid #fff; display: block; }
 .v4-faces { display: flex; }
 .v4-faces .v4-face + .v4-face { margin-left: -8px; }
@@ -59,16 +61,12 @@
 .v4-num { display: inline-flex; align-items: center; justify-content: center; height: 24px; min-width: 40px; padding: 0 10px; border-radius: 999px; background: var(--v4-ink); color: #fff; }
 
 /* Hero */
-.v4-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 96px; }
-.v4-h1 { font-size: clamp(40px, 4.45vw, 64px); line-height: 1.04; margin: 24px 0; }
+.v4-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 96px; }
+.v4-h1 { font-size: clamp(40px, 4vw, 58px); line-height: 1.04; margin: 24px 0; }
 .v4-lead { margin: 0; font-size: 18px; line-height: 1.6; max-width: 520px; }
 .v4-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 40px; }
 .v4-proof { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 0; }
 .v4-media { position: relative; }
-.v4-hero-ph { width: 100%; height: auto; aspect-ratio: 4 / 4.6; object-fit: cover; border-radius: 16px; display: block; }
-.v4-float-a, .v4-float-b { position: absolute; box-shadow: 0 8px 24px rgba(32, 26, 26, 0.08); }
-.v4-float-a { left: -48px; bottom: 48px; width: 280px; }
-.v4-float-b { right: -24px; top: 32px; width: 250px; }
 .v4-card-k { margin: 0 0 8px; color: var(--v4-muted); font-size: 11px; }
 .v4-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .v4-venue { display: flex; gap: 12px; align-items: center; }
@@ -85,23 +83,11 @@
 .v4-h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.08; }
 .v4-h3 { font-size: 24px; line-height: 1.15; }
 
-/* Cartes du hero en mouvement : elles arrivent l'une après l'autre, la pastille « Libre le 19 juin » se pose ensuite,
-   puis elles flottent doucement (rien si l'appareil demande moins d'animations) */
-@media (prefers-reduced-motion: no-preference) {
-  .v4-float-b { animation: v4-in-r 0.7s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both, v4-flot 6s 1.2s ease-in-out infinite; }
-  .v4-float-a { animation: v4-in-u 0.7s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both, v4-flot 7s 1.7s ease-in-out infinite reverse; }
-  .v4-float-a .v4-tags .v4-ok { animation: v4-pop 0.45s 1.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
-  .v4-float-b .v4-row { animation: v4-fade 0.4s both; }
-  .v4-float-b .v4-row:nth-of-type(2) { animation-delay: 0.7s; }
-  .v4-float-b .v4-row:nth-of-type(3) { animation-delay: 0.85s; }
-  .v4-float-b .v4-row:nth-of-type(4) { animation-delay: 1s; }
-  .v4-float-b .v4-row:nth-of-type(5) { animation-delay: 1.15s; }
-}
-@keyframes v4-in-r { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
-@keyframes v4-in-u { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes v4-flot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes v4-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-@keyframes v4-fade { from { opacity: 0; } to { opacity: 1; } }
+/* Scène animée du hero (lib/vitrine/blocks/proposition.js, styles dans blocks.css) : cadre de la charte, 16 px */
+.v4-scene { width: 100%; }
+.v4-scene .mrb0-wrap { border-radius: 16px; border: 1px solid var(--v4-border); }
+.v4-scene .mrb0-card { width: 100% !important; }
+
 
 /* Comment ça marche : le carrousel animé (components/vitrine/Carrousel.js), centré sous le titre */
 .v4-carrousel { display: flex; justify-content: center; margin-top: 40px; }
@@ -192,10 +178,7 @@
   .v4-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 56px; }
   .v4-hero > div:first-child { max-width: 680px; }
   .v4-media { max-width: 760px; }
-  .v4-hero-ph { aspect-ratio: 16 / 11; }
-  .v4-float-a { left: 24px; bottom: 24px; }
-  .v4-float-b { right: 24px; top: 24px; }
-}
+      }
 @media (max-width: 760px) {
   .wv4 .wv-head { height: 64px; padding: 0 16px; }
   .wv4-logo { height: 24px; }
@@ -206,10 +189,9 @@
   .v4-ctas { margin-top: 24px; gap: 12px; }
   .v4-ctas .v4-btn { width: 100%; justify-content: center; }
   .v4-proof { margin-top: 24px; }
-  .v4-hero-ph { aspect-ratio: 4 / 4.4; }
-  .v4-float-a { position: relative; left: auto; bottom: auto; width: auto; margin: -48px 16px 0; box-shadow: 0 8px 24px rgba(32, 26, 26, 0.1); }
-  .v4-float-b { display: none; }
-  .v4-sec { padding: 48px 0; }
+  .v4-scene { width: calc(100% + 32px); margin: 0 -16px; }
+  .v4-scene .mrb0-wrap { border-radius: 0; border-width: 1px 0; }
+        .v4-sec { padding: 48px 0; }
   .v4-sec-app { padding-top: 0; }
   .v4-tabs { margin: 24px 0 16px; }
   .v4-tabs li { height: 40px; padding: 0 14px; font-size: 14px; }
