@@ -1,4 +1,5 @@
 import "./globals.css";
+import { inter, plexMono } from "@/lib/vitrine/fontsV4";
 import { LangProvider } from "@/lib/lang";
 import PostHogProvider from "@/components/PostHogProvider";
 import CookieBanner from "@/components/CookieBanner";
@@ -21,7 +22,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${inter.variable} ${plexMono.variable}`}>
       <head>
         {/* Sans ça, Alan Sans n'est découverte qu'après le CSS : un texte en police de repli
             s'affiche puis « saute » visiblement au chargement de la police. */}

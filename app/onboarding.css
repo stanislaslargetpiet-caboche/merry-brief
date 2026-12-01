@@ -587,11 +587,40 @@ h1.question {
   background: #ffffff;
 }
 
-/* Onboarding des couples et connexion en pistache (design system v3, D-241) ; l’écran de préparation
-   de l’espace prestataires (components/pro/Preparation.js, classe ob-pro) suit aussi le pistache. */
+/* Onboarding des couples, connexion et préparation de l’espace prestataires (components/pro/Preparation.js, classe
+   ob-pro) au design system v4 (charte d’Eugénie Berthon, D-400/D-401, 1er déc. 2026) : vert Merry, noir #201a1a,
+   Inter pour le texte, Helvetica pour les titres, IBM Plex Mono pour les repères, logo PNG, rayons 8/16. Les
+   variables sont redéfinies ici seulement : le tableau de bord garde les siennes jusqu’à son propre passage en v4. */
 .ob.ob-couple,
 .ob.ob-pro {
-  --lime: #bfe9a6;
+  --lime: #b7e99a;
+  --ink: #201a1a;
+  --muted: #6b6a63;
+  --line: #ecebe6;
+  --radius: 16px;
+  --font-body: var(--v4-inter), Helvetica, Arial, sans-serif;
+  --font-display: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.ob-logo-img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+
+.ob .ob-title,
+.ob .ob-done-title,
+.ob .cx-title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.ob .ob-tag {
+  font-family: var(--v4-mono), ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 
 .ob-header {
@@ -1516,6 +1545,10 @@ h1.question {
 
   .ob-logo {
     font-size: 20px;
+  }
+
+  .ob-logo-img {
+    height: 22px;
   }
 
   .ob-quit {

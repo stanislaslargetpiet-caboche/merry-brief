@@ -1028,7 +1028,9 @@ export default function Claim() {
   return (
     <div className="p-claim">
       <header className="p-claim-header">
-        <span className="p-brand-logo">Merry</span>
+        <span className="p-brand-logo">
+          <img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="p-logo-img" />
+        </span>
         <a href="https://www.withmerry.com">Retour au site</a>
       </header>
       <div className="p-claim-stage">

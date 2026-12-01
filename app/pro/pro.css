@@ -5809,3 +5809,38 @@ button.d-help-btn {
     display: none;
   }
 }
+
+/* Revendication, création de compte et bienvenue des prestataires (components/pro/Claim.js, Welcome.js) au design
+   system v4 (charte d’Eugénie Berthon, D-400/D-401, 1er déc. 2026) : vert Merry, noir #201a1a, sapin, Inter pour le
+   texte, Helvetica pour les titres, logo PNG. Ces écrans sont rendus hors de .d-root : le tableau de bord n’en hérite pas. */
+.p-claim,
+.p-welcome {
+  --d-ink: #201a1a;
+  --d-lime: #b7e99a;
+  --d-limetint: #e6f7dc;
+  --d-ok-ink: #2c6b2f;
+  --p-muted: #6b6a63;
+  --p-line: #ecebe6;
+  color: var(--d-ink);
+  font-family: var(--v4-inter), Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+.p-claim .p-claim-h1,
+.p-welcome .p-welcome-h1 {
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.p-claim .p-claim-eyebrow {
+  font-family: var(--v4-mono), ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.p-logo-img {
+  display: block;
+  height: 28px;
+  width: auto;
+}
+@media (max-width: 760px) {
+  .p-logo-img { height: 22px; }
+}

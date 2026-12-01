@@ -683,7 +683,9 @@ export default function Brief() {
   return (
     <div className="ob ob-couple">
       <header className="ob-header">
-        <a className="ob-logo" href={SITE_URL} aria-label={s.logoAria}>Merry</a>
+        <a className="ob-logo" href={SITE_URL} aria-label={s.logoAria}>
+          <img src="/vitrine/logo-merry.png" alt="" width={1686} height={587} className="ob-logo-img" />
+        </a>
         <div className="ob-header-right">
           <LangSwitch />
           {finished || preparing ? null : <a className="ob-quit" href={SITE_URL} title={s.quitTitle}>{s.quit}</a>}
