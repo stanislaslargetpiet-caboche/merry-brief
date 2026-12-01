@@ -1,71 +1,52 @@
 /* Merry · tableau de bord (maquette validée le 21 octobre 2026) */
-/* Système de design v2 (30 oct. 2026) : Alan Sans partout, Climate Crisis pour le seul logo, accent citron, pistache par défaut depuis le 21 nov. 2026 (D-241). Migré le 2 nov. 2026. */
-@font-face { font-family: "Alan Sans"; src: url(/fonts/alan-sans.ttf) format("truetype"); font-weight: 300 900; font-display: swap; }
+/* Design system v4 (charte d'Eugénie Berthon, D-400/D-401, passage du 1er déc. 2026) : Helvetica pour les titres,
+   Inter pour le texte, IBM Plex Mono pour les repères (chargées sur <html>, app/layout.js), vert Merry #B7E99A seul
+   (plus de choix de couleur dans Réglages), noir #201A1A, statuts positifs en vert sapin sur teinte claire. */
 
 .d-root {
-  --d-ink: #1c1c1a;
+  --d-ink: #201a1a;
   --d-muted: #6b6a63;
   --d-line: #ecebe6;
   --d-panel: #f6f5f1;
   --d-border: #d9d7cf;
-  /* Pistache par défaut (D-241) ; data-accent choisit une autre couleur */
-  --d-lime: #bfe9a6;
+  --d-lime: #b7e99a;
   --d-limetint: #e6f7dc;
   --d-ok-bg: #e6f7dc;
-  --d-ok-ink: #2f5a1a;
+  --d-ok-ink: #2c6b2f;
   --d-veil: #f6fcf2;
   --d-red-bg: #fde0de;
   --d-red-ink: #b42318;
-  --d-green-bg: #d4f1e8;
-  --d-green-ink: #0b6a4f;
+  --d-green-bg: #e6f7dc;
+  --d-green-ink: #2c6b2f;
   --d-orange-bg: #ffe6cc;
   --d-orange-ink: #8a4b0f;
   --d-info-bg: #ebe6fb;
   --d-info-ink: #4a3d99;
   --d-purple-bg: #ece3f5;
   --d-purple-ink: #5b3a84;
-  --d-display: "Alan Sans", Helvetica, Arial, sans-serif;
+  --d-display: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --d-mono: var(--v4-mono), ui-monospace, Menlo, monospace;
 
   display: flex;
   min-height: 100dvh;
   background: #ffffff;
   color: var(--d-ink);
-  font-family: "Alan Sans", Helvetica, Arial, sans-serif;
-  font-weight: 500;
+  font-family: var(--v4-inter), Helvetica, Arial, sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Couleur choisie dans Réglages (organisateurs et prestataires ; pistache par défaut, lib/dash/accent.js). */
-.d-root[data-accent="citron"] {
-  --d-lime: #fff700;
-  --d-limetint: #fffdb8;
-  --d-ok-bg: #fffdb8;
-  --d-ok-ink: #574e00;
-  --d-veil: #fffceb;
+/* Logo PNG d'Eugénie (option A, Bodoni) à la place du mot en Climate Crisis */
+.d-loader-img {
+  display: block;
+  width: auto;
+  height: 44px;
 }
 
-.d-root[data-accent="beurre"] {
-  --d-lime: #ffe58a;
-  --d-limetint: #fff5cc;
-  --d-ok-bg: #fff5cc;
-  --d-ok-ink: #6b5300;
-  --d-veil: #fffcee;
-}
-
-.d-root[data-accent="anis"] {
-  --d-lime: #e4f78f;
-  --d-limetint: #f5fcd2;
-  --d-ok-bg: #f5fcd2;
-  --d-ok-ink: #4e5a00;
-  --d-veil: #fbfef0;
-}
-
-.d-root[data-accent="pistache"] {
-  --d-lime: #bfe9a6;
-  --d-limetint: #e6f7dc;
-  --d-ok-bg: #e6f7dc;
-  --d-ok-ink: #2f5a1a;
-  --d-veil: #f6fcf2;
+.d-logo-img {
+  display: block;
+  width: auto;
+  height: 28px;
 }
 
 :where(.d-root) a {
@@ -110,7 +91,7 @@
 
 .d-wedding-switch {
   min-height: 38px;
-  border-color: rgba(28, 28, 26, 0.25);
+  border-color: rgba(32, 26, 26, 0.25);
   background: rgba(255, 255, 255, 0.7);
   font-weight: 600;
 }
@@ -156,7 +137,7 @@
   padding: 0 5px;
   margin-left: auto;
   border-radius: 999px;
-  background: #1c1c1a;
+  background: #201a1a;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -173,7 +154,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(28, 28, 26, 0.55);
+  color: rgba(32, 26, 26, 0.55);
   padding: 0 12px 6px;
 }
 
@@ -182,7 +163,7 @@
   align-items: center;
   min-height: 38px;
   padding: 0 12px;
-  color: rgba(28, 28, 26, 0.5);
+  color: rgba(32, 26, 26, 0.5);
   font-size: 15px;
 }
 
@@ -275,7 +256,7 @@
 .d-team-note {
   font-size: 12px;
   line-height: 1.4;
-  color: rgba(28, 28, 26, 0.72);
+  color: rgba(32, 26, 26, 0.72);
 }
 
 .d-nav-links {
@@ -288,7 +269,7 @@
 
 .d-nav-links a,
 .d-nav-links button {
-  color: rgba(28, 28, 26, 0.72);
+  color: rgba(32, 26, 26, 0.72);
   font-size: 13px;
   text-decoration: underline;
   background: none;
@@ -1527,7 +1508,7 @@ button.d-rsvp:hover {
   position: fixed;
   inset: 0;
   z-index: 59;
-  background: rgba(28, 28, 26, 0.32);
+  background: rgba(32, 26, 26, 0.32);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1540,7 +1521,7 @@ button.d-rsvp:hover {
   max-width: 520px;
   background: #ffffff;
   border-radius: 22px;
-  box-shadow: 0 24px 64px rgba(28, 28, 26, 0.18);
+  box-shadow: 0 24px 64px rgba(32, 26, 26, 0.18);
   display: flex;
   flex-direction: column;
 }
@@ -1644,7 +1625,7 @@ button.d-rsvp:hover {
   background: #ffffff;
   border: 1px solid var(--d-line);
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(28, 28, 26, 0.12);
+  box-shadow: 0 12px 32px rgba(32, 26, 26, 0.12);
   padding: 6px;
   display: flex;
   flex-direction: column;
@@ -1690,7 +1671,7 @@ button.d-rsvp:hover {
   background: var(--d-ink);
   color: #ffffff;
   font-size: 14px;
-  box-shadow: 0 12px 32px rgba(28, 28, 26, 0.2);
+  box-shadow: 0 12px 32px rgba(32, 26, 26, 0.2);
 }
 
 .d-toast.is-error {
@@ -1943,7 +1924,7 @@ button.d-rsvp:hover {
   background: #ffffff;
   color: var(--d-ink);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(28, 28, 26, 0.08);
+  box-shadow: 0 1px 2px rgba(32, 26, 26, 0.08);
 }
 
 .d-filters {
@@ -2664,7 +2645,7 @@ button.d-rsvp:hover {
     border-radius: 999px;
     background: var(--d-ink);
     color: #ffffff;
-    box-shadow: 0 8px 20px rgba(28, 28, 26, 0.28);
+    box-shadow: 0 8px 20px rgba(32, 26, 26, 0.28);
     z-index: 35;
     cursor: pointer;
   }
@@ -2736,7 +2717,7 @@ button.d-rsvp:hover {
     padding: 0 3px;
     border-radius: 999px;
     border: 1.5px solid #ffffff;
-    background: #1c1c1a;
+    background: #201a1a;
     color: #fff;
     font-size: 8px;
     font-weight: 700;
@@ -3531,8 +3512,8 @@ button.d-rsvp:hover {
 }
 
 .d-gcard-status.is-oui {
-  background: #d4f1e8;
-  color: #0b6a4f;
+  background: #e6f7dc;
+  color: #2c6b2f;
 }
 
 .d-gcard-status.is-attente {
@@ -3927,7 +3908,7 @@ button.d-rsvp:hover {
   height: 28px;
   border-radius: 999px;
   border: 0;
-  box-shadow: inset 0 0 0 1.5px rgba(28, 28, 26, 0.15);
+  box-shadow: inset 0 0 0 1.5px rgba(32, 26, 26, 0.15);
   cursor: pointer;
   padding: 0;
   margin-bottom: 4px;
@@ -4341,7 +4322,7 @@ button.d-rsvp:hover {
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  border: 1.5px dashed rgba(28, 28, 26, 0.25);
+  border: 1.5px dashed rgba(32, 26, 26, 0.25);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -4391,7 +4372,7 @@ button.d-rsvp:hover {
   height: 28px;
   border-radius: 999px;
   border: 0;
-  background: rgba(28, 28, 26, 0.08);
+  background: rgba(32, 26, 26, 0.08);
   cursor: pointer;
   color: inherit;
 }
@@ -4896,7 +4877,7 @@ button.d-rsvp:hover {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  border: 1px solid rgba(28, 28, 26, 0.12);
+  border: 1px solid rgba(32, 26, 26, 0.12);
   box-sizing: border-box;
 }
 
@@ -4965,7 +4946,7 @@ button.d-rsvp:hover {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px dashed rgba(28, 28, 26, 0.35);
+  border: 1px dashed rgba(32, 26, 26, 0.35);
   background: transparent;
   font: inherit;
   font-size: 11px;
@@ -4976,8 +4957,8 @@ button.d-rsvp:hover {
 
 .d-fpreview-date:hover {
   background: rgba(255, 255, 255, 0.6);
-  border-color: rgba(28, 28, 26, 0.6);
-  color: #1c1c1a;
+  border-color: rgba(32, 26, 26, 0.6);
+  color: #201a1a;
 }
 
 .d-fpreview-body > p {
@@ -5006,7 +4987,7 @@ button.d-rsvp:hover {
   height: 22px;
   border-radius: 6px;
   background: #ffffff;
-  border: 1px solid rgba(28, 28, 26, 0.12);
+  border: 1px solid rgba(32, 26, 26, 0.12);
 }
 
 .d-fpreview-pills {
@@ -5021,7 +5002,7 @@ button.d-rsvp:hover {
   padding: 3px 8px;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid rgba(28, 28, 26, 0.12);
+  border: 1px solid rgba(32, 26, 26, 0.12);
 }
 
 .d-fpreview-body > b {
@@ -5917,7 +5898,7 @@ button.d-rsvp:hover {
   height: 64px;
   border-radius: 17px;
   background: #ffffff;
-  color: #1c1c1a;
+  color: #201a1a;
 }
 
 .d-first-text {
@@ -6040,7 +6021,7 @@ button.d-group-none {
   background: var(--d-ink);
   color: #ffffff;
   font-size: 13.5px;
-  box-shadow: 0 12px 32px rgba(28, 28, 26, 0.2);
+  box-shadow: 0 12px 32px rgba(32, 26, 26, 0.2);
 }
 .d-import-link {
   display: inline-flex;
@@ -6369,7 +6350,7 @@ button.d-group-none {
   padding: 7px 12px;
   border-radius: 14px;
   background: #ffffff;
-  border: 1px solid rgba(28, 28, 26, 0.06);
+  border: 1px solid rgba(32, 26, 26, 0.06);
   font-size: 13px;
 }
 
@@ -6928,7 +6909,7 @@ button.d-group-none {
   min-width: 16px;
   padding: 0 4px;
   border-radius: 999px;
-  background: rgba(28, 28, 26, 0.78);
+  background: rgba(32, 26, 26, 0.78);
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
@@ -7071,8 +7052,8 @@ button.d-group-none {
   padding: 2px 10px;
   border: 0;
   border-radius: 999px;
-  background: #d4f1e8;
-  color: #0b6a4f;
+  background: #e6f7dc;
+  color: #2c6b2f;
   font: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -7080,8 +7061,8 @@ button.d-group-none {
 }
 
 .d-budget-poste-text button.d-line-tag {
-  background: #d4f1e8;
-  color: #0b6a4f;
+  background: #e6f7dc;
+  color: #2c6b2f;
   border-radius: 999px;
   font-size: 12.5px;
   padding: 2px 10px;
@@ -7377,7 +7358,7 @@ body.d-noscroll {
   padding: 0 4px;
   border-radius: 999px;
   border: 2px solid #ffffff;
-  background: #1c1c1a;
+  background: #201a1a;
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -7543,8 +7524,8 @@ body.d-noscroll {
 }
 
 .d-pr-pill.is-on {
-  background: #1c1c1a;
-  border-color: #1c1c1a;
+  background: #201a1a;
+  border-color: #201a1a;
   color: #ffffff;
   font-weight: 600;
 }
@@ -7557,7 +7538,7 @@ body.d-noscroll {
   height: 16px;
   padding: 0 4px;
   border-radius: 999px;
-  background: #1c1c1a;
+  background: #201a1a;
   color: #ffffff;
   font-size: 10px;
   font-weight: 700;
@@ -7565,7 +7546,7 @@ body.d-noscroll {
 
 .d-pr-pill.is-on .d-pr-pill-badge {
   background: #ffffff;
-  color: #1c1c1a;
+  color: #201a1a;
 }
 
 .d-pr-intro {
@@ -7680,7 +7661,7 @@ body.d-noscroll {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(28, 28, 26, 0.12);
+  box-shadow: 0 1px 4px rgba(32, 26, 26, 0.12);
 }
 
 .d-pr-heart.is-small {
@@ -7763,7 +7744,7 @@ body.d-noscroll {
 }
 
 .d-pr-dots.is-dark span {
-  background: rgba(28, 28, 26, 0.25);
+  background: rgba(32, 26, 26, 0.25);
 }
 
 .d-pr-dots.is-dark span.is-on {
@@ -7937,7 +7918,7 @@ body.d-noscroll {
   color: #ffffff;
   border-radius: 16px;
   padding: 14px 16px 14px 18px;
-  box-shadow: 0 12px 32px rgba(28, 28, 26, 0.18);
+  box-shadow: 0 12px 32px rgba(32, 26, 26, 0.18);
 }
 
 .d-pr-bar.is-light {
@@ -7946,7 +7927,7 @@ body.d-noscroll {
   border: 1px solid var(--d-line);
   border-radius: 20px;
   padding: 14px 16px 14px 20px;
-  box-shadow: 0 16px 40px rgba(28, 28, 26, 0.14);
+  box-shadow: 0 16px 40px rgba(32, 26, 26, 0.14);
 }
 
 .d-pr-bar-main {
@@ -8127,7 +8108,7 @@ body.d-noscroll {
 .d-pr-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(28, 28, 26, 0.42);
+  background: rgba(32, 26, 26, 0.42);
 }
 
 .d-pr-panel {
@@ -8144,7 +8125,7 @@ body.d-noscroll {
   right: 0;
   bottom: 0;
   width: min(480px, 100%);
-  box-shadow: -12px 0 40px rgba(28, 28, 26, 0.16);
+  box-shadow: -12px 0 40px rgba(32, 26, 26, 0.16);
 }
 
 .d-pr-panel.is-fiche {
@@ -8159,7 +8140,7 @@ body.d-noscroll {
   max-height: calc(100dvh - 88px);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(28, 28, 26, 0.24);
+  box-shadow: 0 24px 60px rgba(32, 26, 26, 0.24);
 }
 
 .d-pr-panel-head {
@@ -8282,7 +8263,7 @@ body.d-noscroll {
   font-weight: 700;
   font-size: 13px;
   padding: 7px 13px;
-  box-shadow: 0 6px 18px rgba(28, 28, 26, 0.1);
+  box-shadow: 0 6px 18px rgba(32, 26, 26, 0.1);
   opacity: 0;
   animation: d-create-pc 4.5s cubic-bezier(0.4, 0, 0.3, 1) infinite;
   animation-delay: calc(var(--i) * 0.22s);
@@ -8777,7 +8758,7 @@ body.d-noscroll {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(28, 28, 26, 0.12);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(32, 26, 26, 0.12);
 }
 
 .d-pr-pin {
@@ -8797,7 +8778,7 @@ body.d-noscroll {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(28, 28, 26, 0.16);
+  box-shadow: 0 2px 8px rgba(32, 26, 26, 0.16);
 }
 
 .d-pr-pin-label {
@@ -8829,7 +8810,7 @@ body.d-noscroll {
   z-index: 4;
   background: var(--d-ink);
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(28, 28, 26, 0.28);
+  box-shadow: 0 6px 16px rgba(32, 26, 26, 0.28);
 }
 
 .d-pr-pin.is-active .d-pr-pin-img {
@@ -8862,7 +8843,7 @@ body.d-noscroll {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 16px 40px rgba(28, 28, 26, 0.22);
+  box-shadow: 0 16px 40px rgba(32, 26, 26, 0.22);
 }
 
 .d-pr-popup-img {
@@ -8943,7 +8924,7 @@ body.d-noscroll {
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 2px 10px rgba(28, 28, 26, 0.1);
+  box-shadow: 0 2px 10px rgba(32, 26, 26, 0.1);
 }
 
 .d-pr-mapchip.is-on {
@@ -8964,7 +8945,7 @@ body.d-noscroll {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  box-shadow: 0 16px 40px rgba(28, 28, 26, 0.18);
+  box-shadow: 0 16px 40px rgba(32, 26, 26, 0.18);
 }
 
 .d-pr-pricepop-t {
@@ -9016,7 +8997,7 @@ body.d-noscroll {
   border-radius: 999px;
   border: 1px solid var(--d-border);
   background: #ffffff;
-  box-shadow: 0 2px 6px rgba(28, 28, 26, 0.18);
+  box-shadow: 0 2px 6px rgba(32, 26, 26, 0.18);
   cursor: grab;
   padding: 0;
   touch-action: none;
@@ -9106,7 +9087,7 @@ body.d-noscroll {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(28, 28, 26, 0.16);
+  box-shadow: 0 6px 18px rgba(32, 26, 26, 0.16);
 }
 
 .d-pr-zoom {
@@ -9118,7 +9099,7 @@ body.d-noscroll {
   flex-direction: column;
   background: #ffffff;
   border-radius: 999px;
-  box-shadow: 0 2px 10px rgba(28, 28, 26, 0.12);
+  box-shadow: 0 2px 10px rgba(32, 26, 26, 0.12);
 }
 
 .d-pr-zoom button {
@@ -9233,7 +9214,7 @@ body.d-noscroll {
   min-height: 26px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(28, 28, 26, 0.72);
+  background: rgba(32, 26, 26, 0.72);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -9629,7 +9610,7 @@ body.d-noscroll {
   border: 1px solid var(--d-line);
   border-radius: 20px;
   background: #fff;
-  box-shadow: rgba(28, 28, 26, 0.14) 0px 16px 40px;
+  box-shadow: rgba(32, 26, 26, 0.14) 0px 16px 40px;
 }
 
 .d-pr-search-empty {
@@ -9822,7 +9803,7 @@ body.d-noscroll {
   height: 26px;
   border-radius: 999px;
   background: #ffffff;
-  box-shadow: 0 1px 3px rgba(28, 28, 26, 0.25);
+  box-shadow: 0 1px 3px rgba(32, 26, 26, 0.25);
   transition: left 0.15s ease;
 }
 
@@ -10436,7 +10417,7 @@ body.d-noscroll {
   border: 1px solid var(--d-line);
   border-radius: 20px;
   padding: 14px 16px 14px 22px;
-  box-shadow: 0 16px 40px rgba(28, 28, 26, 0.14);
+  box-shadow: 0 16px 40px rgba(32, 26, 26, 0.14);
 }
 
 .d-pr-nextbar-text {
@@ -10770,7 +10751,7 @@ body.d-noscroll {
   .d-pr-nextbar {
     border: 0;
     border-top: 1px solid var(--d-line);
-    box-shadow: 0 -10px 30px rgba(28, 28, 26, 0.12);
+    box-shadow: 0 -10px 30px rgba(32, 26, 26, 0.12);
   }
 
   .d-pr-nextbar {
@@ -10990,7 +10971,7 @@ body.d-noscroll {
     z-index: 9;
     background: #ffffff;
     border-radius: 20px 20px 0 0;
-    box-shadow: 0 -8px 30px rgba(28, 28, 26, 0.16);
+    box-shadow: 0 -8px 30px rgba(32, 26, 26, 0.16);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -12175,7 +12156,7 @@ body.d-noscroll {
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 8px 20px rgba(28, 28, 26, 0.24);
+  box-shadow: 0 8px 20px rgba(32, 26, 26, 0.24);
   cursor: pointer;
 }
 
@@ -12388,7 +12369,7 @@ body.d-noscroll {
   color: var(--d-ink);
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(28, 28, 26, 0.06);
+  box-shadow: 0 2px 10px rgba(32, 26, 26, 0.06);
 }
 
 .d-pr-summary-text > span:first-of-type {
@@ -12550,7 +12531,7 @@ body.d-noscroll {
   border: 1px solid var(--d-line, #ecebe6);
   border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 8px 24px rgba(28, 28, 26, 0.1);
+  box-shadow: 0 8px 24px rgba(32, 26, 26, 0.1);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -12586,7 +12567,7 @@ body.d-noscroll {
 .d-pr-townlist strong {
   font-size: 14px;
   font-weight: 600;
-  color: var(--d-ink, #1c1c1a);
+  color: var(--d-ink, #201a1a);
 }
 
 .d-pr-townlist small {
@@ -12630,7 +12611,7 @@ body.d-noscroll {
   width: 44px;
   height: 44px;
   justify-content: center;
-  box-shadow: 0 3px 10px rgba(28, 28, 26, 0.28);
+  box-shadow: 0 3px 10px rgba(32, 26, 26, 0.28);
 }
 
 .d-pr-pin.is-photo .d-pr-pin-img {
@@ -12710,7 +12691,7 @@ body.d-noscroll {
 }
 
 .d-pr-filters-btn.is-float {
-  box-shadow: 0 6px 18px rgba(28, 28, 26, 0.16);
+  box-shadow: 0 6px 18px rgba(32, 26, 26, 0.16);
   border-color: transparent;
 }
 
@@ -12724,7 +12705,7 @@ body.d-noscroll {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 18px rgba(28, 28, 26, 0.16);
+  box-shadow: 0 6px 18px rgba(32, 26, 26, 0.16);
   cursor: pointer;
 }
 
@@ -12746,7 +12727,7 @@ body.d-noscroll {
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 8px 20px rgba(28, 28, 26, 0.28);
+  box-shadow: 0 8px 20px rgba(32, 26, 26, 0.28);
   cursor: pointer;
 }
 
@@ -13202,7 +13183,7 @@ body.d-noscroll {
 .d-se-frame {
   position: relative;
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(28, 28, 26, 0.12), 0 1px 3px rgba(28, 28, 26, 0.08);
+  box-shadow: 0 10px 40px rgba(32, 26, 26, 0.12), 0 1px 3px rgba(32, 26, 26, 0.08);
   background: #ffffff;
 }
 
@@ -13241,7 +13222,7 @@ body.d-noscroll {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(28, 28, 26, 0.25);
+  box-shadow: 0 2px 8px rgba(32, 26, 26, 0.25);
   cursor: grab;
   touch-action: none;
   pointer-events: auto;
@@ -13312,12 +13293,12 @@ body.d-noscroll {
   padding: 16px;
   border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 10px 40px rgba(28, 28, 26, 0.18), 0 1px 3px rgba(28, 28, 26, 0.08);
+  box-shadow: 0 10px 40px rgba(32, 26, 26, 0.18), 0 1px 3px rgba(32, 26, 26, 0.08);
   display: flex;
   flex-direction: column;
   gap: 12px;
   box-sizing: border-box;
-  font-family: "Alan Sans", Helvetica, Arial, sans-serif;
+  font-family: var(--d-display);
 }
 
 .d-se-pop-head {
@@ -13414,7 +13395,7 @@ body.d-noscroll {
     flex-direction: column;
     border-radius: 20px 20px 0 0;
     background: #ffffff;
-    box-shadow: 0 -10px 40px rgba(28, 28, 26, 0.18);
+    box-shadow: 0 -10px 40px rgba(32, 26, 26, 0.18);
   }
   .d-se-sheet-grip {
     align-self: center;
@@ -13470,7 +13451,7 @@ body.d-noscroll {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #bfe9a6;
+  background: #b7e99a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -13624,7 +13605,7 @@ body.d-noscroll {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #1c1c1a;
+  background: #201a1a;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -13714,7 +13695,7 @@ body.d-noscroll {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #1c1c1a;
+  background: #201a1a;
 }
 
 .d-msg-thread {
@@ -13802,7 +13783,7 @@ body.d-noscroll {
 }
 
 .d-msg-row.is-me .d-msg-bubble {
-  background: #1c1c1a;
+  background: #201a1a;
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -13835,7 +13816,7 @@ body.d-noscroll {
   height: 40px;
   border-radius: 999px;
   border: 0;
-  background: #1c1c1a;
+  background: #201a1a;
   color: #fff;
   cursor: pointer;
 }
@@ -15024,7 +15005,7 @@ body.d-noscroll {
   padding: 0;
   border: none;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgba(28, 28, 26, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(32, 26, 26, 0.12);
   cursor: pointer;
 }
 
@@ -15088,8 +15069,8 @@ body.d-noscroll {
 }
 
 .d-org-status.is-on {
-  background: #d4f1e8;
-  color: #0b6a4f;
+  background: #e6f7dc;
+  color: #2c6b2f;
 }
 
 .d-org-mail {
@@ -15182,8 +15163,7 @@ body.d-noscroll {
 }
 
 .d-loader-word {
-  font-family: var(--font-logo);
-  font-size: 44px;
+  display: block;
   animation: d-load-breathe 1.6s ease-in-out infinite;
 }
 
@@ -15722,7 +15702,7 @@ body.d-noscroll {
   border-radius: 999px;
   background: #ffffff;
   border: 2px solid var(--d-ink);
-  box-shadow: 0 1px 4px rgba(28, 28, 26, 0.2);
+  box-shadow: 0 1px 4px rgba(32, 26, 26, 0.2);
 }
 
 .d-rule-list input[type="range"]::-moz-range-thumb {
@@ -17252,7 +17232,7 @@ a.d-tc-item:hover {
 }
 
 .d-seat-count.is-exact {
-  color: #0b6a4f;
+  color: #2c6b2f;
 }
 
 .d-seat-count.is-over {
@@ -17631,7 +17611,7 @@ button.d-gcard-status.is-open svg {
 }
 
 .d-mcard-hints .is-oui {
-  color: #0b6a4f;
+  color: #2c6b2f;
 }
 
 .d-mcard-hints .is-non {
@@ -17706,8 +17686,8 @@ button.d-gcard-status.is-open svg {
 }
 
 .d-mcard-status.is-oui {
-  background: #d4f1e8;
-  color: #0b6a4f;
+  background: #e6f7dc;
+  color: #2c6b2f;
 }
 
 .d-mcard-status.is-attente {
@@ -17733,7 +17713,7 @@ button.d-gcard-status.is-open svg {
 .d-msheet-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(28, 28, 26, 0.35);
+  background: rgba(32, 26, 26, 0.35);
 }
 
 .d-msheet {
@@ -17745,7 +17725,7 @@ button.d-gcard-status.is-open svg {
   padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
   border-radius: 22px 22px 0 0;
   background: #ffffff;
-  box-shadow: 0 -12px 40px rgba(28, 28, 26, 0.18);
+  box-shadow: 0 -12px 40px rgba(32, 26, 26, 0.18);
   animation: d-msheet-in 0.18s ease-out;
 }
 
@@ -18087,7 +18067,7 @@ button.d-gcard-status.is-open svg {
   background: #ffffff;
   color: var(--d-ink);
   font-size: 14px;
-  box-shadow: 0 12px 32px rgba(28, 28, 26, 0.14);
+  box-shadow: 0 12px 32px rgba(32, 26, 26, 0.14);
 }
 
 .d-intro-close {

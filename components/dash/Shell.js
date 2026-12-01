@@ -203,7 +203,7 @@ function Frame({ children }) {
       {/* Téléphone : en-tête compact en haut, onglets en bas */}
       <header className="d-topbar">
         <Link href="/dashboard" className="d-logo">
-          Merry
+          <img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="d-logo-img" />
         </Link>
         {data ? (
           <div className="d-topbar-right">
@@ -278,7 +278,7 @@ function Frame({ children }) {
 
       <nav className="d-nav" aria-label="Navigation du tableau de bord">
         <Link href="/dashboard" className="d-logo">
-          Merry
+          <img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="d-logo-img" />
         </Link>
         {data?.weddings?.length > 1 ? (
           <select className="d-select d-wedding-switch" value={data.wedding.id} onChange={(e) => dash.switchWedding(e.target.value)} aria-label="Changer de mariage">

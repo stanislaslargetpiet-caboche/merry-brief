@@ -128,7 +128,7 @@ function Frame({ children }) {
       {/* Téléphone : bandeau lime, puis onglets texte */}
       <header className="p-top">
         <Link href="/pro" className="p-brand is-small">
-          <span className="p-brand-logo">Merry</span>
+          <span className="p-brand-logo"><img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="p-logo-img" /></span>
           <span className="p-brand-sub">Espace prestataire</span>
         </Link>
         <span className="p-top-right">
@@ -167,7 +167,7 @@ function Frame({ children }) {
       <nav className="p-nav" aria-label="Navigation de l'espace prestataire">
         <div className="p-brand-block">
           <Link href="/pro" className="p-brand">
-            <span className="p-brand-logo">Merry</span>
+            <span className="p-brand-logo"><img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="p-logo-img" /></span>
             <span className="p-brand-sub">Espace prestataire</span>
           </Link>
           <VendorPill />
