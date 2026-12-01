@@ -6,7 +6,6 @@
 
 import { useState } from "react";
 import { useDash } from "@/lib/dash/store";
-import { ACCENTS, saveAccent, useAccent } from "@/lib/dash/accent";
 import { trackEvent } from "@/lib/analytics";
 import { supabase, sendPasswordChangedMail, signOutHere } from "@/lib/supabase";
 import { Icon } from "@/components/dash/icons";
@@ -28,7 +27,6 @@ export default function Reglages() {
   const dash = useDash();
   const data = dash.data;
   const live = dash.mode === "live";
-  const accent = useAccent();
   const me = data.members.find((m) => m.id === data.meId);
   const [name, setName] = useState(me?.display_name || "");
   const [email, setEmail] = useState(dash.user?.email || "");
@@ -44,12 +42,6 @@ export default function Reglages() {
   // Les autres organisateurs qui ont un compte sur le mariage affiché : ils perdent aussi ce qu'efface « Effacer »
   const autres = data.members.filter((m) => m.user_id && m.id !== data.meId).map((m) => m.display_name);
   const couple = [data.wedding?.partner1, data.wedding?.partner2].filter(Boolean).join(" et ");
-
-  async function pick(key) {
-    const ok = await saveAccent(key, live);
-    if (ok) trackEvent("accent_changed", { accent: key });
-    if (!ok) dash.setToast({ kind: "error", text: "La couleur n'a pas pu être enregistrée sur ton compte." });
-  }
 
   async function save(e) {
     e.preventDefault();
@@ -144,30 +136,6 @@ export default function Reglages() {
   return (
     <>
       <h1 className="d-title">Réglages.</h1>
-
-      <Section title="Couleur du tableau de bord" />
-      <div className="d-accents" role="radiogroup" aria-label="Couleur du tableau de bord">
-        {ACCENTS.map((a) => (
-          <button key={a.key} type="button" role="radio" aria-checked={accent === a.key} className={`d-accent${accent === a.key ? " is-on" : ""}`} onClick={() => pick(a.key)}>
-            <span className="d-accent-preview" aria-hidden="true">
-              <span className="d-accent-side" style={{ background: a.color }}>
-                <b>Merry</b>
-              </span>
-              <span className="d-accent-main">
-                <span className="d-accent-tag" style={{ background: a.color }} />
-                <span className="d-accent-pill" style={{ background: a.tint, borderColor: a.color }} />
-                <span className="d-accent-tile" style={{ background: a.tint }}>
-                  <Icon name="home" size={14} sw={2} stroke={a.ink} />
-                </span>
-              </span>
-            </span>
-            <span className="d-accent-name">
-              {a.label}
-              {accent === a.key ? <Icon name="check" size={16} sw={2.4} /> : null}
-            </span>
-          </button>
-        ))}
-      </div>
 
       <Section title="Votre mariage" />
       <div className="d-card d-settings">

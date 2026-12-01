@@ -20,7 +20,7 @@ export default function ProSkeleton({ nav }) {
     <div className="d-root p-root" data-accent={accent}>
       <header className="p-top" aria-hidden="true">
         <span className="p-brand is-small">
-          <span className="p-brand-logo">Merry</span>
+          <span className="p-brand-logo"><img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="p-logo-img" /></span>
           <span className="p-brand-sub">Espace prestataire</span>
         </span>
         <span className="p-top-right">
@@ -40,7 +40,7 @@ export default function ProSkeleton({ nav }) {
       <nav className="p-nav" aria-hidden="true">
         <div className="p-brand-block">
           <span className="p-brand">
-            <span className="p-brand-logo">Merry</span>
+            <span className="p-brand-logo"><img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="p-logo-img" /></span>
             <span className="p-brand-sub">Espace prestataire</span>
           </span>
           <span className="p-brand-vendor">

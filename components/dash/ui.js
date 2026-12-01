@@ -580,7 +580,7 @@ export function Donut({ segments, size = 168, thickness = 26, center, sub }) {
 export function PageLoader() {
   return (
     <div className="d-loader" role="status" aria-label="Chargement">
-      <span className="d-loader-word">Merry</span>
+      <span className="d-loader-word"><img src="/vitrine/logo-merry.png" alt="Merry" width={1686} height={587} className="d-loader-img" /></span>
       <span className="d-loadbar">
         <span />
       </span>
