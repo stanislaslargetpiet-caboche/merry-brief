@@ -16,14 +16,14 @@
 .pc-ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .pc-dots { display: flex; flex: 1; max-width: 240px; gap: 6px; }
 .pc-dot { flex: 1; display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.pc-dot > span { display: block; width: 100%; height: 4px; border-radius: 999px; background: rgba(28, 28, 26, 0.16); overflow: hidden; }
-.pc-dot.is-done > span { background: #1c1c1a; }
-.pc-dot b { display: block; height: 100%; border-radius: 999px; background: #1c1c1a; transform-origin: left; transform: scaleX(0); animation: cr-prog 5s linear forwards; }
-.pc-dot:focus-visible { outline: 2px solid #1c1c1a; outline-offset: 2px; }
+.pc-dot > span { display: block; width: 100%; height: 4px; border-radius: 999px; background: rgba(32, 26, 26, 0.16); overflow: hidden; }
+.pc-dot.is-done > span { background: #201a1a; }
+.pc-dot b { display: block; height: 100%; border-radius: 999px; background: #201a1a; transform-origin: left; transform: scaleX(0); animation: cr-prog 5s linear forwards; }
+.pc-dot:focus-visible { outline: 2px solid #201a1a; outline-offset: 2px; }
 .wv-black .pc-dot > span { background: rgba(255, 255, 255, 0.28); }
-.wv-black .pc-dot.is-done > span, .wv-black .pc-dot b { background: #bfe9a6; }
-.wv-black .pc-dot:focus-visible { outline-color: #bfe9a6; }
-.wv-black .cr-pause:focus-visible { outline-color: #bfe9a6; }
+.wv-black .pc-dot.is-done > span, .wv-black .pc-dot b { background: #b7e99a; }
+.wv-black .pc-dot:focus-visible { outline-color: #b7e99a; }
+.wv-black .cr-pause:focus-visible { outline-color: #b7e99a; }
 .pc.is-paused .pc-dot b { animation-play-state: paused; }
 
 /* Pièces communes */
@@ -41,7 +41,7 @@
 .pc-vague i { flex: none; width: 32px; height: 32px; border-radius: 999px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-weight: 700; color: #9c9a90; }
 .pc-venue { display: flex; align-items: center; gap: 12px; }
 .pc-crit > .cr-row { padding: 10px 0; }
-.pc-chk { flex: none; width: 24px; height: 24px; border-radius: 999px; background: #d4f1e8; color: #0b6a4f; display: inline-flex; align-items: center; justify-content: center; }
+.pc-chk { flex: none; width: 24px; height: 24px; border-radius: 999px; background: #e6f7dc; color: #2c6b2f; display: inline-flex; align-items: center; justify-content: center; }
 .pc-crit-t { font-size: 16px; }
 .pc-masked { display: flex; align-items: center; gap: 12px; }
 .pc-masked.cr-card { padding: 14px 20px; }
@@ -60,7 +60,7 @@
 .pc-wide-track { width: 100%; margin-top: 10px; background: #ffffff; }
 
 /* Fiche */
-.pc-search { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px; border: 1.5px solid #1c1c1a; border-radius: 999px; background: #ffffff; font-size: 17px; font-weight: 600; }
+.pc-search { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 20px; border: 1.5px solid #201a1a; border-radius: 999px; background: #ffffff; font-size: 17px; font-weight: 600; }
 .pc-me { align-self: flex-start; }
 .pc-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pc-strip-ph { height: 84px; border-radius: 12px; }
@@ -68,7 +68,7 @@
 .pc-vc-photo { height: 190px; border-radius: 8px; }
 .pc-vc-body { display: flex; flex-direction: column; gap: 6px; padding: 0 6px 6px; }
 .pc-vc-price { padding-top: 10px; border-top: 1px solid #e4e2dc; font-size: 14px; color: #5f5e58; }
-.pc-vc-price b { font-size: 20px; font-weight: 600; color: #1c1c1a; }
+.pc-vc-price b { font-size: 20px; font-weight: 600; color: #201a1a; }
 .pc-line { display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
 
 /* La pause fige aussi la barre ; mouvement réduit : pas de progression */

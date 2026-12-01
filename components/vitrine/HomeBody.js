@@ -6,6 +6,7 @@
 
 import Image from "next/image";
 import AppStoreBadge from "./AppStoreBadge";
+import Carrousel from "./Carrousel";
 import { SIGNUP } from "@/lib/vitrine/routes";
 import { useLang } from "@/lib/lang";
 import { formatProof } from "@/lib/vitrine/proofFormat";
@@ -16,12 +17,8 @@ const B = "/vitrine/blocks";
 const IMG = {
   couple: `${B}/proposition-4.webp`,
   mas: `${B}/proposition-1.webp`,
-  tente: `${B}/proposition-2.webp`,
-  escalier: `${B}/proposition-3.webp`,
   alice: `${B}/proposition-5.webp`,
   ben: `${B}/proposition-6.webp`,
-  sophie: `${B}/proposition-7.webp`,
-  lea: `${B}/proposition-11.webp`,
 };
 
 function Check() {
@@ -128,72 +125,9 @@ export default function HomeBody({ links, proof: rawProof }) {
           <h2 id="v4-how-t" className="v4-h v4-h2">
             {v.howTitle}
           </h2>
-          <ol className="v4-tabs" aria-hidden="true">
-            {v.tabs.map((label, i) => (
-              <li key={label} className={i === 0 ? "on" : undefined}>
-                <span className="v4-mono">0{i + 1}</span>
-                {label}
-              </li>
-            ))}
-          </ol>
-          <div className="v4-steps">
-            {v.steps.map(([title, body], i) => (
-              <article key={title} className="v4-step">
-                <span className="v4-mono">{v.stepLabel(`0${i + 1}`)}</span>
-                <h3 className="v4-h v4-h3">{title}</h3>
-                <p>{body}</p>
-                <div className="v4-vis" aria-hidden="true">
-                  {i === 0 && (
-                    <>
-                      {v.step1Rows.map(([k, val]) => (
-                        <Row key={k} k={k}>
-                          {val}
-                        </Row>
-                      ))}
-                      <div className="v4-thumbs">
-                        {[IMG.mas, IMG.tente, IMG.escalier].map((src) => (
-                          <Image key={src} src={src} alt="" width={240} height={240} />
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  {i === 1 && (
-                    <>
-                      {v.step2Rows.map(([name, tag], j) => (
-                        <div key={name} className="v4-row">
-                          <b>{name}</b>
-                          <span className={`v4-pill v4-mono ${j === 0 ? "v4-pill-vert" : "v4-pill-ligne"}`}>{tag}</span>
-                        </div>
-                      ))}
-                      <div className="v4-row">
-                        <span className="v4-mono v4-row-k">{v.quotes}</span>
-                        <Ok>{v.quotesN}</Ok>
-                      </div>
-                    </>
-                  )}
-                  {i === 2 && (
-                    <>
-                      {[
-                        [IMG.lea, "Léa"],
-                        [IMG.sophie, "Sophie"],
-                      ].map(([src, name]) => (
-                        <div key={name} className="v4-row">
-                          <span className="v4-who">
-                            <Face src={src} size={28} />
-                            {name}
-                          </span>
-                          <Ok>{v.confirmed}</Ok>
-                        </div>
-                      ))}
-                      <Row k={v.answers}>{v.answersN}</Row>
-                      <div className="v4-bar">
-                        <i />
-                      </div>
-                    </>
-                  )}
-                </div>
-              </article>
-            ))}
+          {/* Le carrousel animé (six scènes, D-244), repassé aux couleurs et polices v4 (app/vitrine/carrousel.css) */}
+          <div className="v4-carrousel">
+            <Carrousel />
           </div>
           <div className="v4-center">
             <a href={SIGNUP} className="v4-btn v4-btn-noir" data-track="how_organise">
