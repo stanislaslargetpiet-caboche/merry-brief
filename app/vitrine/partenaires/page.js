@@ -13,7 +13,7 @@ export default async function VitrinePrestataires() {
   const { count, at } = await getProof();
   const proof = { count, at: at.toISOString() };
   return (
-    <Frame current="pro">
+    <Frame current="pro" v4>
       <PartenairesBody proof={proof} />
     </Frame>
   );

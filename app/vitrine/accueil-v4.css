@@ -85,7 +85,26 @@
 .v4-h2 { font-size: clamp(32px, 3.35vw, 48px); line-height: 1.08; }
 .v4-h3 { font-size: 24px; line-height: 1.15; }
 
-/* Comment ça marche */
+/* Cartes du hero en mouvement : elles arrivent l'une après l'autre, la pastille « Libre le 19 juin » se pose ensuite,
+   puis elles flottent doucement (rien si l'appareil demande moins d'animations) */
+@media (prefers-reduced-motion: no-preference) {
+  .v4-float-b { animation: v4-in-r 0.7s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both, v4-flot 6s 1.2s ease-in-out infinite; }
+  .v4-float-a { animation: v4-in-u 0.7s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both, v4-flot 7s 1.7s ease-in-out infinite reverse; }
+  .v4-float-a .v4-tags .v4-ok { animation: v4-pop 0.45s 1.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .v4-float-b .v4-row { animation: v4-fade 0.4s both; }
+  .v4-float-b .v4-row:nth-of-type(2) { animation-delay: 0.7s; }
+  .v4-float-b .v4-row:nth-of-type(3) { animation-delay: 0.85s; }
+  .v4-float-b .v4-row:nth-of-type(4) { animation-delay: 1s; }
+  .v4-float-b .v4-row:nth-of-type(5) { animation-delay: 1.15s; }
+}
+@keyframes v4-in-r { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes v4-in-u { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes v4-flot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes v4-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes v4-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Comment ça marche : le carrousel animé (components/vitrine/Carrousel.js), centré sous le titre */
+.v4-carrousel { display: flex; justify-content: center; margin-top: 40px; }
 .v4-tabs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 24px; padding: 0; }
 .v4-tabs li { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; background: rgba(255, 255, 255, 0.55); }
 .v4-tabs li.on { background: var(--v4-ink); color: #fff; }
@@ -212,4 +231,40 @@
   .wv4-foot-g { grid-template-columns: 1fr 1fr; }
   .wv4-foot-g > div:first-child { grid-column: 1 / -1; }
   .wv4-legal { flex-direction: column; padding-bottom: 0; }
+}
+
+/* Page Prestataires en v4 (même habillage que l'accueil, D-400) : les classes wv-* de la page reprennent les polices,
+   couleurs, rayons et marges de la charte */
+.wv4 .wv-h1, .wv4 .wv-h2, .wv4 .wv-h3, .wv4 .wv-h4 { font-family: var(--v4-display); font-weight: 700; letter-spacing: -0.015em; }
+.wv4 .wv-h1 { font-size: clamp(36px, 4.45vw, 64px); line-height: 1.05; }
+.wv4 .wv-h3 { font-size: clamp(30px, 3.35vw, 48px); line-height: 1.08; }
+.wv4 .wv-lead { font-size: 18px; line-height: 1.6; }
+.wv4 .wv-sec { padding: 96px max(48px, calc((100vw - 1248px) / 2 + 48px)); }
+.wv4 .wv-lime { background: var(--v4-vert); }
+.wv4 .wv-black { background: var(--v4-ink); color: #fff; }
+.wv4 .wv-black .wv-btn-dark { background: var(--v4-vert); color: var(--v4-ink); }
+.wv4 .wv-btn-lime { background: var(--v4-vert); color: var(--v4-ink); }
+.wv4 .wv-btn-line { border-width: 1.5px; }
+.wv4 .wv-end .wv-btn-line { color: var(--v4-vert); border-color: var(--v4-vert); }
+.wv4 .wv-proof-hl { background: var(--v4-vert); border-radius: 6px; padding: 0 6px; }
+.wv4 .wv-find { border: 1.5px solid var(--v4-ink); }
+.wv4 .wv-find-note { color: var(--v4-muted); }
+.wv4 .wv-cmp { border-top-color: var(--v4-ink); }
+.wv4 .wv-cmp-row { border-bottom-color: var(--v4-border); }
+.wv4 .wv-cmp-row > span:nth-child(3) { background: linear-gradient(transparent 60%, var(--v4-vert) 60%); }
+.wv4 .wv-cmp-head { font-family: var(--v4-mono), monospace; font-weight: 500; letter-spacing: 0.08em; font-size: 12px; }
+.wv4 .wv-cmp-head > span:nth-child(3) { background: none; }
+.wv4 .wv-guar-k { font-family: var(--v4-mono), monospace; font-weight: 500; background: var(--v4-ink); color: var(--v4-vert); }
+.wv4 .wv-steps p::before { background: var(--v4-ink); }
+.wv4 .wv-black .wv-steps p { color: #fff; }
+.wv4 .wv-black .wv-steps p::before { background: var(--v4-vert); }
+.wv4 .wv-end ul { color: #fff; font-size: 18px; }
+.wv4 .wv-acc details { border-top-color: var(--v4-ink); }
+.wv4 .wv-acc details:last-child { border-bottom-color: var(--v4-ink); }
+.wv4 .wv-acc summary { font-family: inherit; font-weight: 600; font-size: 18px; letter-spacing: 0; }
+.wv4 .wv-acc summary::after { font-family: var(--v4-mono), monospace; font-weight: 500; }
+.wv4 .wv-media { border-radius: 16px; }
+@media (max-width: 760px) {
+  .wv4 .wv-sec { padding: 48px 16px; }
+  .wv4 .wv-acc summary { font-size: 16px; }
 }
