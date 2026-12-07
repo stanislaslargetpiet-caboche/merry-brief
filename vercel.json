@@ -5,6 +5,6 @@
     { "path": "/api/interne/quotidien", "schedule": "0 7 * * *" },
     { "path": "/api/interne/activite", "schedule": "0 18 * * *" },
     { "path": "/api/interne/activite", "schedule": "0 19 * * *" },
-    { "path": "/api/interne/relances-prestataires", "schedule": "5 * * * *" }
+    { "path": "/api/interne/relances-prestataires", "schedule": "5 9 * * *" }
   ]
 }

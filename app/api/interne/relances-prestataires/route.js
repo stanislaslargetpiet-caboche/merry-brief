@@ -1,4 +1,4 @@
-// Relances des prestataires à T+5 h puis T+24 h (D-371), appelées chaque heure par la tâche planifiée Vercel
+// Relances des prestataires à T+5 h puis T+24 h (D-371), appelées une fois par jour (9 h 05 UTC) par la tâche planifiée Vercel
 // (vercel.json), jamais par le navigateur. Vercel envoie CRON_SECRET en jeton ; sans cette variable, la route refuse tout.
 
 import { createClient } from "@supabase/supabase-js";
