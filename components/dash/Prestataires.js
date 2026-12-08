@@ -15,6 +15,7 @@ import { cityFilter, hardFilters } from "@/lib/dash/filters";
 import { budgetLabel, chosenVenue, coupleNames, dateLong, defaultMessage, flexibleDates, signature, splitSignature, guestsLabel, legendFor, monthYear, periodLabel, pickStatus, picksBy, QUESTIONS, requestBody, STATUS, summary } from "@/lib/dash/picks";
 import { isOff, searchWishes, venueFacts } from "@/lib/dash/criteria";
 import { MAP_BG, PRICE_BARS, project } from "@/lib/dash/provenceMap";
+import { pincementSafari } from "@/lib/dash/pincementSafari";
 import { euros, toDate, withArticle } from "@/lib/dash/format";
 import { DuoIcon, Icon } from "./icons";
 import { BusyDots, trapTab, useIsPhone } from "./ui";
@@ -922,20 +923,11 @@ export function MapCanvas({ center, scale, className = "", children, onView, lab
         onView({ scale: s, center: { x: c.x + dx / s, y: c.y + dy / s } });
       }
     };
-    // Safari : le pincement arrive en « gesture »
-    const onGestureStart = (e) => {
-      e.preventDefault();
-      gesture.current = { from: view.current, at: local(e) };
-    };
-    const onGestureChange = (e) => {
-      e.preventDefault();
-      if (!gesture.current) return;
-      zoomAt(e.scale, gesture.current.at[0], gesture.current.at[1], gesture.current.from);
-    };
-    const onGestureEnd = (e) => {
-      e.preventDefault();
-      gesture.current = null;
-    };
+    // Safari : le pincement arrive en « gesture », avec son propre état (voir lib/dash/pincementSafari.js)
+    const safari = pincementSafari({ view, pointers, local, zoomAt });
+    const onGestureStart = safari.start;
+    const onGestureChange = safari.change;
+    const onGestureEnd = safari.end;
     el.addEventListener("wheel", onWheel, { passive: false });
     el.addEventListener("gesturestart", onGestureStart);
     el.addEventListener("gesturechange", onGestureChange);
